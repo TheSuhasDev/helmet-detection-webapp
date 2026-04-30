@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Helmet Detection AI</title>
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #e6f3ff;
+            text-align: center;
+        }
+
+        .container {
+            width: 60%;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            margin-top: 20px;
+            color: #1a3d7c;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 25px;
+            background: #1a3d7c;
+            color: white;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #122b55;
+        }
+
+        img {
+            width: 400px;
+            margin-top: 20px;
+            border-radius: 8px;
+            border: 2px solid #1a3d7c;
+        }
+    </style>
+
+</head>
+<body>
+
+    <div class="container">
+        <h1>Helmet Detection AI</h1>
+        <p>Upload an image to check if helmet is worn</p>
+
+        <form action="/predict" method="POST" enctype="multipart/form-data">
+    <input type="file" name="file" id="fileInput" required>
+    <button type="submit">Detect Helmet</button>
+</form>
+
+
+        {% if uploaded_image %}
+        <h2>Uploaded Image</h2>
+        <img src="{{ url_for('static', filename='uploads/' + uploaded_image) }}">
+        {% endif %}
+
+        {% if result_image %}
+        <h2>Prediction Result</h2>
+        <img src="{{ url_for('static', filename='results/' + result_image) }}">
+        {% endif %}
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,7 @@
+
+services:
+  - type: web
+    name: helmet-detection-webapp
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
